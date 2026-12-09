@@ -65,14 +65,15 @@ function narSection( _section ) --WE ARE GOING TO HAVE TO CLEAN UP MAIN SINCE BO
     end
     
   elseif _section == "EoG-COMP-FB" then
-    local tTalk = { { "main", 33 }, --"RNDstimulation", 	--WHY AM I HEARING A FAINTER WORD "COMPUTER"
-			{"main",1},{ "cLookup",tCompPredicted.pColour },   --Computer has guessed, COLOUR,
-      { "sLookup",tCompPredicted.pShape },{"main",2}, --SHAPE, as the last card in game
-      {"main",3} }                                      --Now it's your turn, {"main",4} with your mask on
+    local tTalk = { { "main", 4 },	--with your mask on
+			{ "main", 33 }, 																		--"ColourCalibrate",
+			{"main",1},{ "cLookup",tCompPredicted.pColour },   	--Computer has guessed, COLOUR,
+      { "sLookup",tCompPredicted.pShape },{"main",2}, 		--SHAPE, as the last card in game
+      {"main",3} }                                      	--Now it's your turn, {"main",4} with your mask on
     if iSpeak <= #tTalk then
       iSpeak = narratorTalk( iSpeak, tTalk )
     else
-      iSpeak = 1                                        --RESET NARRATOR SOUND INDEX FOR NEXT SECTION TO TURN ON
+      iSpeak = 1                                        	--RESET NARRATOR SOUND INDEX FOR NEXT SECTION TO TURN ON
       waitTime = .5
       return true
     end
@@ -314,8 +315,8 @@ function loadSoundMain()
       table.insert( tSndMain, { "BS6beat", 0, love.audio.newSource( _file .. v, "static" ) } )
     elseif _sndTblFiles[k]:match("32") then   --"Computer"
       table.insert( tSndMain, { "Computer", 1, love.audio.newSource( _file .. v, "static" ) } )
-		elseif _sndTblFiles[k]:match("33") then   --"Random <UP> colour shape stimulation..."
-      table.insert( tSndMain, { "RNDstimulation", 5, love.audio.newSource( _file .. v, "static" ) } )
+		elseif _sndTblFiles[k]:match("33") then   --"Colour Calibration with a smile..."
+      table.insert( tSndMain, { "RNDstimulation", 15, love.audio.newSource( _file .. v, "static" ) } )
 		elseif _sndTblFiles[k]:match("34") then   --"in total darkness, let your eyes walk about and allow contrast of light"
       table.insert( tSndMain, { "InTotalDarkness", 6, love.audio.newSource( _file .. v, "static" ) } )
     end

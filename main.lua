@@ -58,7 +58,7 @@ function love.load(arg)
   require 'source.StateMachine'
   require 'source.Draw'
   require 'source.Memory'
-  require 'source.SWoE'
+  require 'source.Loops'
   
   --POPULATE SOUND STORAGE CONTAINERS - 1st PART OF NEW BUILD DONE -- TESTED PERFECT!
   loadSoundColours()                    --AUTO LOAD { TEXT, COLOUR TABLE, SOUNDS } into tColours = {}
@@ -115,7 +115,7 @@ function love:draw()  --drawSymbol()  drawCard() drawEoGSB() drawPerTurnSB() --U
     drawBlackOut()
   elseif tSM.curDState == "EDIT-SB" then
     local _x, _y = drawEoGSB()
-    buildCard(  tUserPredicted.pColour, tUserPredicted.pShape, .7 )
+    buildCard(  tUserPredicted.pColour, tUserPredicted.pShape, .7 )	--TRAILING #, WASN'T THIS BRIGHTNESS OF COLOUR?
     drawCard()    --DRAW BACKGROUND CARD 1st, 2nd SCOREBOARD
     --DRAW EoG SYMBOL IF WE PLAYER GOT IT OR COMPUTER
     drawHighLightSB( tScoreBoard.iUserEditSB, _x, _y, tUserPredicted.pColour )
