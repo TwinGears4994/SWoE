@@ -5,7 +5,7 @@ CUSAC/mindswan.org contest will test people SWoE method with 3 random numbers.
 So lets make this a bonus round be the 2nd bonus round, forgot how many exist - time to use the software again.
 ]]      
 
-reVision = "Beta.4.66"
+reVision = "Beta.4.67"
 love.graphics.setDefaultFilter("nearest", "nearest")
 love.window.setFullscreen( true, "desktop" )  --DEFAULT true RUNNING MODE FOR THIS EDUCATIONAL GAME, HAS LAST SAY
 tPortHole = {}   				--FOR OUR SCREEN SIZES TO BE MORE PORTABLE
